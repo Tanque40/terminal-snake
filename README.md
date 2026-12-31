@@ -25,7 +25,7 @@ make run
 ╰───────────────────╯
 ```
 
-Eat `◆` to grow and score points. You lose if you hit a wall or your own body; the head
+Eat `◆` to grow and score points. The snake starts slowly and speeds up with each one. You lose if you hit a wall or your own body; the head
 then turns from `●` into `╳`.
 
 To play without colors, run `NO_COLOR=1 make run`.

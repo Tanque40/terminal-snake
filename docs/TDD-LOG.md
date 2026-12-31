@@ -14,6 +14,7 @@ written to make them pass (green).
 | 7 | On-screen text in English instead of Spanish | 20/23 | 23/23 |
 | 8 | Unicode walls, food and connected snake | 22/27 | 27/27 |
 | 9 | Colors that leave the layout unchanged | 27/30 | 30/30 |
+| 10 | Speed that increases with each food | 30/33 | 33/33 |
 
 Some new tests already passed at the red stage: `ignores_180_degree_turns` (cycle 2),
 `can_enter_the_cell_the_tail_is_leaving` (cycle 4) and `ignores_other_keys_and_sequences`
@@ -25,7 +26,9 @@ because they protect those cases against later changes.
 `Terminal` and `Main` have no unit tests. They were tested on 2026-12-30 on macOS with a
 temporary script, not included in the repository, on a pseudo-terminal:
 
-- A game played with the arrows: 8 pieces of food, a crash and a restart, at about 121 ms per tick.
+- A game played with the arrows: 8 pieces of food, a crash and a restart, at about 121 ms per tick
+  (the speed was fixed at the time).
+- Since cycle 10, the measured time per tick follows the score.
 - Q, Ctrl-C and SIGTERM quit and leave the terminal as it was. Ctrl-Z does not suspend the game.
 - A small terminal or non-interactive input shows a clear error.
 - The same checks and the unit tests pass with AddressSanitizer and UBSan.

@@ -1,6 +1,7 @@
 #include "Game.h"
 #include "KeyParser.h"
 #include "Renderer.h"
+#include "Speed.h"
 #include "Terminal.h"
 #include "TerminalSnake.h"
 
@@ -17,7 +18,6 @@ namespace {
 
 constexpr int boardWidth = 20;
 constexpr int boardHeight = 15;
-constexpr auto tickInterval = std::chrono::milliseconds(120);
 
 // Title, score, two walls, help, and the line where the cursor ends up.
 constexpr int screenColumns = 2 * boardWidth + 3;
@@ -54,7 +54,7 @@ void play() {
 	const auto draw = [&] { terminal.draw(title + renderFrame(game, color)); };
 
 	draw();
-	auto nextTick = Clock::now() + tickInterval;
+	auto nextTick = Clock::now() + tickInterval(game.score());
 	while (!stopRequested) {
 		const auto remaining = std::chrono::ceil<std::chrono::milliseconds>(nextTick - Clock::now());
 		std::string bytes;
@@ -76,7 +76,7 @@ void play() {
 		if (Clock::now() >= nextTick) {
 			game.tick();
 			draw();
-			nextTick = Clock::now() + tickInterval;
+			nextTick = Clock::now() + tickInterval(game.score());
 		}
 	}
 }

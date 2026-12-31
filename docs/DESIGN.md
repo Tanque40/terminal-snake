@@ -7,11 +7,12 @@ The game logic knows nothing about the terminal, so it is tested without a scree
 | `Game` | Rules: movement, food, collisions, score | Unit |
 | `KeyParser` | Turn bytes into keys | Unit |
 | `Renderer` | Turn the game into text | Unit |
+| `Speed` | Time between steps for a given score | Unit |
 | `Terminal` | No-echo mode, timed reads, writing | Manual |
-| `Main` | Loop, speed, board size, signals | Manual |
+| `Main` | Loop, board size, signals | Manual |
 
 On each iteration, `Main` waits for a key until the next tick at most. Keys are read
-immediately, but the snake only moves every 120 ms.
+immediately, but the snake only moves when its current interval ends.
 
 ## Decisions
 
@@ -31,6 +32,8 @@ immediately, but the snake only moves every 120 ms.
   tell every element apart, so color is never required. `renderFrame` returns plain text by
   default, which keeps layout tests readable; `Main` turns color on unless `NO_COLOR` is set.
   Bold is avoided because it can change the thickness of the snake's line near the head.
+- **Gradual speed.** The interval between steps starts at 200 ms and drops 5 ms per food down
+  to 70 ms, reached at 26 points. The three values are constants in `Speed.cpp`.
 - **Always restore the terminal.** `Terminal` does it in its destructor. Termination signals
   only set a variable so that the loop ends normally. Ctrl-Z is disabled because it would
   suspend the game without restoring the terminal.
@@ -45,4 +48,4 @@ immediately, but the snake only moves every 120 ms.
 - It needs a UTF-8 terminal; there is no ASCII fallback.
 - Terminals set to draw ambiguous-width characters as double width will misalign the board.
 - The terminal size is only checked at startup.
-- There is no pause, speed levels or high scores.
+- There is no pause or high scores.

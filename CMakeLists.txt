@@ -11,6 +11,7 @@ add_library(SnakeCore STATIC
 	TerminalSnake/Src/Game.cpp
 	TerminalSnake/Src/KeyParser.cpp
 	TerminalSnake/Src/Renderer.cpp
+	TerminalSnake/Src/Speed.cpp
 	TerminalSnake/Src/Terminal.cpp
 )
 target_include_directories(SnakeCore PUBLIC TerminalSnake/Src "${PROJECT_BINARY_DIR}")
@@ -24,6 +25,7 @@ add_executable(TerminalSnakeTests
 	TerminalSnake/Tests/GameTests.cpp
 	TerminalSnake/Tests/KeyParserTests.cpp
 	TerminalSnake/Tests/RendererTests.cpp
+	TerminalSnake/Tests/SpeedTests.cpp
 )
 target_link_libraries(TerminalSnakeTests PRIVATE SnakeCore)
 add_test(NAME TerminalSnakeTests COMMAND TerminalSnakeTests)
