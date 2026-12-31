@@ -13,6 +13,7 @@ written to make them pass (green).
 | 6 | Rendering and messages | 20/23 | 23/23 |
 | 7 | On-screen text in English instead of Spanish | 20/23 | 23/23 |
 | 8 | Unicode walls, food and connected snake | 22/27 | 27/27 |
+| 9 | Colors that leave the layout unchanged | 27/30 | 30/30 |
 
 Some new tests already passed at the red stage: `ignores_180_degree_turns` (cycle 2),
 `can_enter_the_cell_the_tail_is_leaving` (cycle 4) and `ignores_other_keys_and_sequences`

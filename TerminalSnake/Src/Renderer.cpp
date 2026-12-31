@@ -20,6 +20,14 @@ constexpr std::array<const char*, 16> bodyGlyphs = {
 	" ", "╹", "╻", "┃", "╸", "┛", "┓", "┫", "╺", "┗", "┏", "┣", "━", "┻", "┳", "╋",
 };
 
+// Basic ANSI colors, so the game follows the palette of the user's terminal.
+constexpr const char* wallStyle = "36"; // cyan
+constexpr const char* bodyStyle = "32"; // green
+constexpr const char* headStyle = "92"; // bright green
+constexpr const char* foodStyle = "91"; // bright red
+constexpr const char* lostStyle = "91";
+constexpr const char* wonStyle = "92";
+
 std::string repeat(const char* text, int times) {
 	std::string result;
 	for (int i = 0; i < times; ++i) result += text;
@@ -28,10 +36,14 @@ std::string repeat(const char* text, int times) {
 
 } // namespace
 
-std::string renderFrame(const Game& game) {
+std::string renderFrame(const Game& game, Color color) {
+	const auto paint = [color](const std::string& text, const char* style) {
+		return color == Color::On ? "\x1b[" + std::string(style) + "m" + text + "\x1b[0m" : text;
+	};
+
 	// Each cell is a string because Unicode glyphs take several bytes.
 	std::vector<std::vector<std::string>> cells(game.height(), std::vector<std::string>(game.width(), "  "));
-	if (const auto food = game.food()) cells[food->y][food->x] = "◆ ";
+	if (const auto food = game.food()) cells[food->y][food->x] = paint("◆ ", foodStyle);
 
 	const auto& snake = game.snake();
 	for (std::size_t i = 0; i < snake.size(); ++i) {
@@ -40,20 +52,25 @@ std::string renderFrame(const Game& game) {
 		if (i + 1 < snake.size()) sides |= sideTowards(snake[i], snake[i + 1]);
 
 		std::string glyph = bodyGlyphs[sides];
-		if (i == 0) glyph = game.status() == Status::Lost ? "╳" : "●";
+		const char* style = bodyStyle;
+		if (i == 0) {
+			const bool lost = game.status() == Status::Lost;
+			glyph = lost ? "╳" : "●";
+			style = lost ? lostStyle : headStyle;
+		}
 		// The second column bridges the gap to the cell on the right.
-		cells[snake[i].y][snake[i].x] = glyph + (sides & right ? "━" : " ");
+		cells[snake[i].y][snake[i].x] = paint(glyph + (sides & right ? "━" : " "), style);
 	}
 
 	const std::string horizontalWall = repeat("─", 2 * game.width() + 1);
 	std::string frame = "Score: " + std::to_string(game.score());
-	if (game.status() == Status::Lost) frame += " │ Game over";
-	if (game.status() == Status::Won) frame += " │ You win!";
-	frame += "\n╭" + horizontalWall + "╮\n";
+	if (game.status() == Status::Lost) frame += " │ " + paint("Game over", lostStyle);
+	if (game.status() == Status::Won) frame += " │ " + paint("You win!", wonStyle);
+	frame += "\n" + paint("╭" + horizontalWall + "╮", wallStyle) + "\n";
 	for (const auto& row : cells) {
-		frame += "│ ";
+		frame += paint("│", wallStyle) + " ";
 		for (const std::string& cell : row) frame += cell;
-		frame += "│\n";
+		frame += paint("│", wallStyle) + "\n";
 	}
-	return frame + "╰" + horizontalWall + "╯\n←↑↓→ move │ R restart │ Q quit\n";
+	return frame + paint("╰" + horizontalWall + "╯", wallStyle) + "\n←↑↓→ move │ R restart │ Q quit\n";
 }

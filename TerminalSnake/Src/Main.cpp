@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <chrono>
 #include <csignal>
+#include <cstdlib>
 #include <exception>
 #include <iostream>
 #include <random>
@@ -29,6 +30,12 @@ const std::string title = "Terminal Snake v" + std::to_string(TerminalSnake_VERS
 volatile std::sig_atomic_t stopRequested = 0;
 void requestStop(int) { stopRequested = 1; }
 
+// Convention followed by many terminal programs: https://no-color.org
+Color preferredColor() {
+	const char* noColor = std::getenv("NO_COLOR");
+	return noColor && *noColor ? Color::Off : Color::On;
+}
+
 Game newGame() {
 	return Game(boardWidth, boardHeight, [](const std::vector<Point>& freeCells) {
 		static std::mt19937 random{std::random_device{}()};
@@ -43,7 +50,8 @@ void play() {
 	Terminal terminal;
 	KeyParser parser;
 	Game game = newGame();
-	const auto draw = [&] { terminal.draw(title + renderFrame(game)); };
+	const Color color = preferredColor();
+	const auto draw = [&] { terminal.draw(title + renderFrame(game, color)); };
 
 	draw();
 	auto nextTick = Clock::now() + tickInterval;

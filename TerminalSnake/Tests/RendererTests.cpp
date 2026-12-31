@@ -90,3 +90,37 @@ TEST(head_changes_after_losing) {
 	game.tick();
 	CHECK(contains(renderFrame(game), "╺━━━╳"));
 }
+
+// --- Cycle 9: color ---
+
+TEST(each_element_has_its_own_color) {
+	const std::string frame = renderFrame(Game(4, 3, always({3, 0})), Color::On);
+	CHECK(contains(frame, "\x1b[36m╭─────────╮\x1b[0m"));
+	CHECK(contains(frame, "\x1b[91m◆ \x1b[0m"));
+	CHECK(contains(frame, "\x1b[32m╺━\x1b[0m"));
+	CHECK(contains(frame, "\x1b[92m● \x1b[0m"));
+}
+
+TEST(result_is_highlighted) {
+	Game lost(4, 3, always({0, 0}));
+	lost.tick();
+	lost.tick();
+	CHECK(contains(renderFrame(lost, Color::On), "\x1b[91mGame over\x1b[0m"));
+	CHECK(contains(renderFrame(lost, Color::On), "\x1b[91m╳ \x1b[0m"));
+
+	Game won(4, 1, always({3, 0}));
+	won.tick();
+	CHECK(contains(renderFrame(won, Color::On), "\x1b[92mYou win!\x1b[0m"));
+}
+
+TEST(color_does_not_change_the_layout) {
+	const Game game(4, 3, always({3, 0}));
+	const std::string colored = renderFrame(game, Color::On);
+	std::string plain;
+	for (std::size_t i = 0; i < colored.size(); ++i) {
+		if (colored[i] == '\x1b') i = colored.find('m', i);
+		else plain += colored[i];
+	}
+	CHECK(plain == renderFrame(game));
+	CHECK(plain != colored);
+}

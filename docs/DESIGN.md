@@ -27,6 +27,10 @@ immediately, but the snake only moves every 120 ms.
   line for the tail) from the sides on which a segment touches its neighbors. Cells are two
   columns wide, so the second column holds `━` when the body continues to the right.
 - **Only single-width glyphs, no emoji**, because terminals disagree on how wide emoji are.
+- **Basic ANSI colors only**, so the game follows the terminal's own palette. Shapes also
+  tell every element apart, so color is never required. `renderFrame` returns plain text by
+  default, which keeps layout tests readable; `Main` turns color on unless `NO_COLOR` is set.
+  Bold is avoided because it can change the thickness of the snake's line near the head.
 - **Always restore the terminal.** `Terminal` does it in its destructor. Termination signals
   only set a variable so that the loop ends normally. Ctrl-Z is disabled because it would
   suspend the game without restoring the terminal.
@@ -41,4 +45,4 @@ immediately, but the snake only moves every 120 ms.
 - It needs a UTF-8 terminal; there is no ASCII fallback.
 - Terminals set to draw ambiguous-width characters as double width will misalign the board.
 - The terminal size is only checked at startup.
-- There is no pause, color, speed levels or high scores.
+- There is no pause, speed levels or high scores.
