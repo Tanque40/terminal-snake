@@ -17,6 +17,8 @@ written to make them pass (green).
 | 10 | Speed that increases with each food | 30/33 | 33/33 |
 | 11 | Pause | 33/38 | 38/38 |
 | 12 | Constant speed gain per food | 36/38 | 38/38 |
+| 13-14 | Difficulty, board sizes and obstacles | 40/48 | 48/48 |
+| 15-17 | Records, menu and their screens | 48/67 | 67/67 |
 
 Some new tests already passed at the red stage: `ignores_180_degree_turns` (cycle 2),
 `can_enter_the_cell_the_tail_is_leaving` (cycle 4) and `ignores_other_keys_and_sequences`
@@ -32,6 +34,9 @@ temporary script, not included in the repository, on a pseudo-terminal:
   (the speed was fixed at the time).
 - Since cycle 10, the measured time per tick follows the score.
 - Since cycle 11, P freezes the board, arrows are ignored meanwhile, and P resumes the game.
+- Since cycle 17, the script also covers the menu: every screen, a full game with a new record
+  that is still there on the next run, hard mode on the large board, a board that does not fit,
+  and a folder where records cannot be saved.
 - Q, Ctrl-C and SIGTERM quit and leave the terminal as it was. Ctrl-Z does not suspend the game.
 - A small terminal or non-interactive input shows a clear error.
 - The same checks and the unit tests pass with AddressSanitizer and UBSan.

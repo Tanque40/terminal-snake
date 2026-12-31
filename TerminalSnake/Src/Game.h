@@ -18,7 +18,7 @@ using FoodPicker = std::function<Point(const std::vector<Point>& freeCells)>;
 
 class Game {
 public:
-	Game(int width, int height, FoodPicker pickFood);
+	Game(int width, int height, FoodPicker pickFood, std::vector<Point> obstacles = {});
 
 	// Queues a turn; each tick consumes at most one.
 	void turn(Direction direction);
@@ -29,7 +29,8 @@ public:
 	int width() const { return width_; }
 	int height() const { return height_; }
 	const std::deque<Point>& snake() const { return snake_; }
-	// Empty only when the snake fills the whole board.
+	const std::vector<Point>& obstacles() const { return obstacles_; }
+	// Empty only when the snake fills every free cell.
 	std::optional<Point> food() const { return food_; }
 	int score() const { return score_; }
 	Status status() const { return status_; }
@@ -40,6 +41,7 @@ private:
 	int width_;
 	int height_;
 	FoodPicker pickFood_;
+	std::vector<Point> obstacles_;
 	std::deque<Point> snake_;
 	Direction direction_ = Direction::Right;
 	std::deque<Direction> turns_;

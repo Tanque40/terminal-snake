@@ -207,3 +207,29 @@ TEST(a_finished_game_cannot_be_paused_or_resumed) {
 	game.togglePause();
 	CHECK(game.status() == Status::Lost);
 }
+
+// --- Cycle 14: obstacles ---
+
+TEST(hitting_an_obstacle_ends_the_game) {
+	Game game(10, 10, foodAt({{0, 0}}), {{7, 5}});
+	game.tick();
+	CHECK(game.status() == Status::Playing);
+	game.tick();
+	CHECK(game.status() == Status::Lost);
+}
+
+TEST(food_never_appears_on_an_obstacle) {
+	std::vector<Point> offered;
+	const Game game(10, 10, [&](const std::vector<Point>& freeCells) {
+		offered = freeCells;
+		return freeCells.front();
+	}, {{0, 0}, {7, 7}});
+	CHECK(offered.size() == 95);
+	CHECK(game.food() == Point{1, 0});
+}
+
+TEST(filling_every_cell_without_an_obstacle_wins) {
+	Game game(5, 1, foodAt({{3, 0}}), {{4, 0}});
+	game.tick();
+	CHECK(game.status() == Status::Won);
+}

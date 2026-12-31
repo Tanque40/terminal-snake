@@ -10,7 +10,12 @@ configure_file(TerminalSnake/Src/TerminalSnake.h.in TerminalSnake.h)
 add_library(SnakeCore STATIC
 	TerminalSnake/Src/Game.cpp
 	TerminalSnake/Src/KeyParser.cpp
+	TerminalSnake/Src/Menu.cpp
+	TerminalSnake/Src/MenuRenderer.cpp
+	TerminalSnake/Src/Obstacles.cpp
+	TerminalSnake/Src/Records.cpp
 	TerminalSnake/Src/Renderer.cpp
+	TerminalSnake/Src/Settings.cpp
 	TerminalSnake/Src/Speed.cpp
 	TerminalSnake/Src/Terminal.cpp
 )
@@ -21,11 +26,16 @@ target_link_libraries(TerminalSnake PRIVATE SnakeCore)
 
 enable_testing()
 add_executable(TerminalSnakeTests
-	TerminalSnake/Tests/TestMain.cpp
 	TerminalSnake/Tests/GameTests.cpp
 	TerminalSnake/Tests/KeyParserTests.cpp
+	TerminalSnake/Tests/MenuRendererTests.cpp
+	TerminalSnake/Tests/MenuTests.cpp
+	TerminalSnake/Tests/ObstaclesTests.cpp
+	TerminalSnake/Tests/RecordsTests.cpp
 	TerminalSnake/Tests/RendererTests.cpp
+	TerminalSnake/Tests/SettingsTests.cpp
 	TerminalSnake/Tests/SpeedTests.cpp
+	TerminalSnake/Tests/TestMain.cpp
 )
 target_link_libraries(TerminalSnakeTests PRIVATE SnakeCore)
 add_test(NAME TerminalSnakeTests COMMAND TerminalSnakeTests)

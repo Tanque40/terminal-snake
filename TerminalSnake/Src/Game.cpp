@@ -25,8 +25,8 @@ bool isVertical(Direction direction) {
 
 } // namespace
 
-Game::Game(int width, int height, FoodPicker pickFood)
-	: width_(width), height_(height), pickFood_(std::move(pickFood)) {
+Game::Game(int width, int height, FoodPicker pickFood, std::vector<Point> obstacles)
+	: width_(width), height_(height), pickFood_(std::move(pickFood)), obstacles_(std::move(obstacles)) {
 	if (width < 4 || height < 1) throw std::invalid_argument("The board must be at least 4x1");
 
 	const Point head{width / 2, height / 2};
@@ -57,7 +57,8 @@ void Game::tick() {
 	const bool hitsWall = next.x < 0 || next.x >= width_ || next.y < 0 || next.y >= height_;
 	// The tail is excluded because it leaves its cell on this same tick.
 	const bool hitsBody = std::find(snake_.begin(), snake_.end() - 1, next) != snake_.end() - 1;
-	if (hitsWall || hitsBody) {
+	const bool hitsObstacle = std::ranges::find(obstacles_, next) != obstacles_.end();
+	if (hitsWall || hitsBody || hitsObstacle) {
 		status_ = Status::Lost;
 		return;
 	}
@@ -76,7 +77,9 @@ void Game::placeFood() {
 	for (int y = 0; y < height_; ++y) {
 		for (int x = 0; x < width_; ++x) {
 			const Point cell{x, y};
-			if (std::ranges::find(snake_, cell) == snake_.end()) freeCells.push_back(cell);
+			const bool taken = std::ranges::find(snake_, cell) != snake_.end() ||
+				std::ranges::find(obstacles_, cell) != obstacles_.end();
+			if (!taken) freeCells.push_back(cell);
 		}
 	}
 	if (freeCells.empty()) {

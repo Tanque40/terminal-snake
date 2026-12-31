@@ -51,3 +51,9 @@ TEST(a_lone_escape_does_not_swallow_the_next_key) {
 TEST(recognizes_pause_in_either_case) {
 	CHECK(parse("pP") == Keys{Key::Pause, Key::Pause});
 }
+
+// --- Cycle 16: menu ---
+
+TEST(recognizes_enter) {
+	CHECK(parse("\r\n") == Keys{Key::Enter, Key::Enter});
+}

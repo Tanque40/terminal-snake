@@ -37,7 +37,7 @@ TEST(draws_walls_snake_food_and_score) {
 		"│ ╺━━━●   │\n"
 		"│         │\n"
 		"╰─────────╯\n"
-		"←↑↓→ move │ P pause │ R restart │ Q quit\n");
+		"←↑↓→ move │ P pause │ R restart │ Q menu\n");
 }
 
 TEST(announces_a_loss) {
@@ -133,4 +133,19 @@ TEST(announces_the_pause) {
 	game.togglePause();
 	CHECK(contains(renderFrame(game), "Score: 0 │ Paused\n"));
 	CHECK(contains(renderFrame(game, Color::On), "\x1b[93mPaused\x1b[0m"));
+}
+
+// --- Cycle 17: obstacles and records ---
+
+TEST(draws_obstacles) {
+	const Game game(4, 3, always({3, 0}), {{1, 0}});
+	CHECK(contains(renderFrame(game), "│   ▓▓  ◆ │\n"));
+	CHECK(contains(renderFrame(game, Color::On), "\x1b[33m▓▓\x1b[0m"));
+}
+
+TEST(announces_a_new_record) {
+	Game game(4, 1, always({3, 0}));
+	game.tick();
+	CHECK(contains(renderFrame(game, Color::Off, true), "You win! │ New record!\n"));
+	CHECK(!contains(renderFrame(game), "New record!"));
 }

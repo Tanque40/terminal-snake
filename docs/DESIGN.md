@@ -5,13 +5,18 @@ The game logic knows nothing about the terminal, so it is tested without a scree
 | File (`TerminalSnake/Src`) | Responsibility | Tests |
 |---|---|---|
 | `Game` | Rules: movement, food, collisions, score | Unit |
+| `Settings` | Difficulties, board sizes and their values | Unit |
+| `Obstacles` | Choose random cells for obstacles | Unit |
+| `Records` | Best scores, reading and saving them | Unit |
+| `Menu` | Menu selection, options and screens | Unit |
+| `MenuRenderer` | Turn the menu into text | Unit |
 | `KeyParser` | Turn bytes into keys | Unit |
 | `Renderer` | Turn the game into text | Unit |
 | `Speed` | Time between steps for a given score | Unit |
 | `Terminal` | No-echo mode, timed reads, writing | Manual |
-| `Main` | Loop, board size, signals | Manual |
+| `Main` | Menu and game loops, signals | Manual |
 
-On each iteration, `Main` waits for a key until the next tick at most. Keys are read
+While playing, `Main` waits for a key until the next tick at most. Keys are read
 immediately, but the snake only moves when its current interval ends.
 
 ## Decisions
@@ -32,12 +37,18 @@ immediately, but the snake only moves when its current interval ends.
   tell every element apart, so color is never required. `renderFrame` returns plain text by
   default, which keeps layout tests readable; `Main` turns color on unless `NO_COLOR` is set.
   Bold is avoided because it can change the thickness of the snake's line near the head.
-- **Gradual speed.** The snake starts at 5 cells per second and gains 0.1 with each food, up to
-  about 14 (70 ms per step), reached around 92 points. Subtracting a fixed time per food was
-  tried first, but the shorter the interval, the bigger each jump in speed felt. The values
-  are constants in `Speed.cpp`.
+- **Gradual speed.** The snake starts at the speed set by the difficulty and gains 0.1 cells per
+  second with each food, up to about 14 (70 ms per step). Subtracting a fixed time per food was
+  tried first, but the shorter the interval, the bigger each jump in speed felt. Starting
+  speeds are in `Settings.cpp`; the gain and the limit, in `Speed.cpp`.
 - **Pausing is a game state**, so `Game` itself ignores steps and arrows while paused. Resuming
   waits a full interval before the first step.
+- **Obstacles never touch each other or the walls**, not even diagonally. That alone rules out
+  dead ends and closed-off areas, with no need to search for paths. The starting row is left
+  free so the snake never begins facing an obstacle.
+- **One record per difficulty and board**, since scores from different settings are not
+  comparable. The file is plain text, and invalid lines are ignored. It is written to a copy
+  and then swapped in, so a failure cannot leave it half-written.
 - **Always restore the terminal.** `Terminal` does it in its destructor. Termination signals
   only set a variable so that the loop ends normally. Ctrl-Z is disabled because it would
   suspend the game without restoring the terminal.
@@ -51,5 +62,5 @@ immediately, but the snake only moves when its current interval ends.
 - It does not run natively on Windows (it uses `termios` and `poll`).
 - It needs a UTF-8 terminal; there is no ASCII fallback.
 - Terminals set to draw ambiguous-width characters as double width will misalign the board.
-- The terminal size is only checked at startup.
-- There are no high scores.
+- The terminal size is only checked at startup and before each game.
+- The chosen difficulty and board are not remembered between runs.

@@ -28,6 +28,7 @@ std::optional<Key> KeyParser::feed(char byte) {
 
 	state_ = State::Normal;
 	switch (byte) {
+		case '\r': case '\n': return Key::Enter;
 		case 'p': case 'P': return Key::Pause;
 		case 'q': case 'Q': return Key::Quit;
 		case 'r': case 'R': return Key::Restart;
