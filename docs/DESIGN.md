@@ -32,8 +32,10 @@ immediately, but the snake only moves when its current interval ends.
   tell every element apart, so color is never required. `renderFrame` returns plain text by
   default, which keeps layout tests readable; `Main` turns color on unless `NO_COLOR` is set.
   Bold is avoided because it can change the thickness of the snake's line near the head.
-- **Gradual speed.** The interval between steps starts at 200 ms and drops 5 ms per food down
-  to 70 ms, reached at 26 points. The three values are constants in `Speed.cpp`.
+- **Gradual speed.** The snake starts at 5 cells per second and gains 0.1 with each food, up to
+  about 14 (70 ms per step), reached around 92 points. Subtracting a fixed time per food was
+  tried first, but the shorter the interval, the bigger each jump in speed felt. The values
+  are constants in `Speed.cpp`.
 - **Pausing is a game state**, so `Game` itself ignores steps and arrows while paused. Resuming
   waits a full interval before the first step.
 - **Always restore the terminal.** `Terminal` does it in its destructor. Termination signals

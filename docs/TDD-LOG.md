@@ -16,6 +16,7 @@ written to make them pass (green).
 | 9 | Colors that leave the layout unchanged | 27/30 | 30/30 |
 | 10 | Speed that increases with each food | 30/33 | 33/33 |
 | 11 | Pause | 33/38 | 38/38 |
+| 12 | Constant speed gain per food | 36/38 | 38/38 |
 
 Some new tests already passed at the red stage: `ignores_180_degree_turns` (cycle 2),
 `can_enter_the_cell_the_tail_is_leaving` (cycle 4) and `ignores_other_keys_and_sequences`
