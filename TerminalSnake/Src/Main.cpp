@@ -51,10 +51,14 @@ void play() {
 	KeyParser parser;
 	Game game = newGame();
 	const Color color = preferredColor();
-	const auto draw = [&] { terminal.draw(title + renderFrame(game, color)); };
+	Clock::time_point nextTick;
+	// Shows the current state and gives it a full interval before the next step.
+	const auto show = [&] {
+		terminal.draw(title + renderFrame(game, color));
+		nextTick = Clock::now() + tickInterval(game.score());
+	};
 
-	draw();
-	auto nextTick = Clock::now() + tickInterval(game.score());
+	show();
 	while (!stopRequested) {
 		const auto remaining = std::chrono::ceil<std::chrono::milliseconds>(nextTick - Clock::now());
 		std::string bytes;
@@ -68,15 +72,15 @@ void play() {
 				case Key::Down: game.turn(Direction::Down); break;
 				case Key::Left: game.turn(Direction::Left); break;
 				case Key::Right: game.turn(Direction::Right); break;
-				case Key::Restart: game = newGame(); break;
+				case Key::Pause: game.togglePause(); show(); break;
+				case Key::Restart: game = newGame(); show(); break;
 				case Key::Quit: return;
 			}
 		}
 
 		if (Clock::now() >= nextTick) {
 			game.tick();
-			draw();
-			nextTick = Clock::now() + tickInterval(game.score());
+			show();
 		}
 	}
 }

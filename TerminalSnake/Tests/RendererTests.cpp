@@ -37,7 +37,7 @@ TEST(draws_walls_snake_food_and_score) {
 		"│ ╺━━━●   │\n"
 		"│         │\n"
 		"╰─────────╯\n"
-		"←↑↓→ move │ R restart │ Q quit\n");
+		"←↑↓→ move │ P pause │ R restart │ Q quit\n");
 }
 
 TEST(announces_a_loss) {
@@ -123,4 +123,14 @@ TEST(color_does_not_change_the_layout) {
 	}
 	CHECK(plain == renderFrame(game));
 	CHECK(plain != colored);
+}
+
+// --- Cycle 11: pause ---
+
+TEST(announces_the_pause) {
+	Game game(4, 3, always({3, 0}));
+	CHECK(!contains(renderFrame(game), "Paused"));
+	game.togglePause();
+	CHECK(contains(renderFrame(game), "Score: 0 │ Paused\n"));
+	CHECK(contains(renderFrame(game, Color::On), "\x1b[93mPaused\x1b[0m"));
 }

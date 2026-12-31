@@ -176,3 +176,34 @@ TEST(rejects_a_board_too_small_for_the_snake) {
 	}
 	CHECK(rejected);
 }
+
+// --- Cycle 11: pause ---
+
+TEST(does_not_move_while_paused_and_continues_afterwards) {
+	Game game = emptyGame();
+	const Body before = game.snake();
+	game.togglePause();
+	CHECK(game.status() == Status::Paused);
+	game.tick();
+	CHECK(game.snake() == before);
+	game.togglePause();
+	CHECK(game.status() == Status::Playing);
+	game.tick();
+	CHECK(game.snake().front() == Point{6, 5});
+}
+
+TEST(ignores_arrows_while_paused) {
+	Game game = emptyGame();
+	game.togglePause();
+	game.turn(Direction::Up);
+	game.togglePause();
+	game.tick();
+	CHECK(game.snake().front() == Point{6, 5});
+}
+
+TEST(a_finished_game_cannot_be_paused_or_resumed) {
+	Game game = emptyGame();
+	for (int i = 0; i < 5; ++i) game.tick();
+	game.togglePause();
+	CHECK(game.status() == Status::Lost);
+}

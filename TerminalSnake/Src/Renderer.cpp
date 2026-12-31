@@ -25,6 +25,7 @@ constexpr const char* wallStyle = "36"; // cyan
 constexpr const char* bodyStyle = "32"; // green
 constexpr const char* headStyle = "92"; // bright green
 constexpr const char* foodStyle = "91"; // bright red
+constexpr const char* pausedStyle = "93"; // bright yellow
 constexpr const char* lostStyle = "91";
 constexpr const char* wonStyle = "92";
 
@@ -64,6 +65,7 @@ std::string renderFrame(const Game& game, Color color) {
 
 	const std::string horizontalWall = repeat("─", 2 * game.width() + 1);
 	std::string frame = "Score: " + std::to_string(game.score());
+	if (game.status() == Status::Paused) frame += " │ " + paint("Paused", pausedStyle);
 	if (game.status() == Status::Lost) frame += " │ " + paint("Game over", lostStyle);
 	if (game.status() == Status::Won) frame += " │ " + paint("You win!", wonStyle);
 	frame += "\n" + paint("╭" + horizontalWall + "╮", wallStyle) + "\n";
@@ -72,5 +74,5 @@ std::string renderFrame(const Game& game, Color color) {
 		for (const std::string& cell : row) frame += cell;
 		frame += paint("│", wallStyle) + "\n";
 	}
-	return frame + paint("╰" + horizontalWall + "╯", wallStyle) + "\n←↑↓→ move │ R restart │ Q quit\n";
+	return frame + paint("╰" + horizontalWall + "╯", wallStyle) + "\n←↑↓→ move │ P pause │ R restart │ Q quit\n";
 }

@@ -13,6 +13,7 @@ make run
 | Key | Action |
 |---|---|
 | Arrows | Move the snake |
+| P | Pause or resume |
 | R | Restart |
 | Q or Ctrl-C | Quit |
 

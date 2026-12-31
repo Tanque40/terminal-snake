@@ -35,6 +35,8 @@ Game::Game(int width, int height, FoodPicker pickFood)
 }
 
 void Game::turn(Direction direction) {
+	if (status_ != Status::Playing) return;
+
 	// Compare with the last pending turn, not the current direction, so that
 	// "up, left" within a single tick does not become a U-turn.
 	const Direction last = turns_.empty() ? direction_ : turns_.back();
@@ -83,4 +85,9 @@ void Game::placeFood() {
 		return;
 	}
 	food_ = pickFood_(freeCells);
+}
+
+void Game::togglePause() {
+	if (status_ == Status::Playing) status_ = Status::Paused;
+	else if (status_ == Status::Paused) status_ = Status::Playing;
 }

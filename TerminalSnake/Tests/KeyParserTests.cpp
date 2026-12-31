@@ -45,3 +45,9 @@ TEST(a_lone_escape_does_not_swallow_the_next_key) {
 	CHECK(parse("\x1bq") == Keys{Key::Quit});
 	CHECK(parse("\x1b\x1b[A") == Keys{Key::Up});
 }
+
+// --- Cycle 11: pause ---
+
+TEST(recognizes_pause_in_either_case) {
+	CHECK(parse("pP") == Keys{Key::Pause, Key::Pause});
+}

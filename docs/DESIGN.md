@@ -34,6 +34,8 @@ immediately, but the snake only moves when its current interval ends.
   Bold is avoided because it can change the thickness of the snake's line near the head.
 - **Gradual speed.** The interval between steps starts at 200 ms and drops 5 ms per food down
   to 70 ms, reached at 26 points. The three values are constants in `Speed.cpp`.
+- **Pausing is a game state**, so `Game` itself ignores steps and arrows while paused. Resuming
+  waits a full interval before the first step.
 - **Always restore the terminal.** `Terminal` does it in its destructor. Termination signals
   only set a variable so that the loop ends normally. Ctrl-Z is disabled because it would
   suspend the game without restoring the terminal.
@@ -48,4 +50,4 @@ immediately, but the snake only moves when its current interval ends.
 - It needs a UTF-8 terminal; there is no ASCII fallback.
 - Terminals set to draw ambiguous-width characters as double width will misalign the board.
 - The terminal size is only checked at startup.
-- There is no pause or high scores.
+- There are no high scores.

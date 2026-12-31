@@ -15,6 +15,7 @@ written to make them pass (green).
 | 8 | Unicode walls, food and connected snake | 22/27 | 27/27 |
 | 9 | Colors that leave the layout unchanged | 27/30 | 30/30 |
 | 10 | Speed that increases with each food | 30/33 | 33/33 |
+| 11 | Pause | 33/38 | 38/38 |
 
 Some new tests already passed at the red stage: `ignores_180_degree_turns` (cycle 2),
 `can_enter_the_cell_the_tail_is_leaving` (cycle 4) and `ignores_other_keys_and_sequences`
@@ -29,6 +30,7 @@ temporary script, not included in the repository, on a pseudo-terminal:
 - A game played with the arrows: 8 pieces of food, a crash and a restart, at about 121 ms per tick
   (the speed was fixed at the time).
 - Since cycle 10, the measured time per tick follows the score.
+- Since cycle 11, P freezes the board, arrows are ignored meanwhile, and P resumes the game.
 - Q, Ctrl-C and SIGTERM quit and leave the terminal as it was. Ctrl-Z does not suspend the game.
 - A small terminal or non-interactive input shows a clear error.
 - The same checks and the unit tests pass with AddressSanitizer and UBSan.

@@ -12,7 +12,7 @@ struct Point {
 };
 
 enum class Direction { Up, Down, Left, Right };
-enum class Status { Playing, Lost, Won };
+enum class Status { Playing, Paused, Lost, Won };
 
 using FoodPicker = std::function<Point(const std::vector<Point>& freeCells)>;
 
@@ -23,6 +23,8 @@ public:
 	// Queues a turn; each tick consumes at most one.
 	void turn(Direction direction);
 	void tick();
+	// Pauses or resumes; does nothing once the game is over.
+	void togglePause();
 
 	int width() const { return width_; }
 	int height() const { return height_; }
