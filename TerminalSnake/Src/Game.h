@@ -1,0 +1,47 @@
+#pragma once
+
+#include <deque>
+#include <functional>
+#include <optional>
+#include <vector>
+
+struct Point {
+	int x;
+	int y;
+	bool operator==(const Point&) const = default;
+};
+
+enum class Direction { Up, Down, Left, Right };
+enum class Status { Playing, Lost, Won };
+
+using FoodPicker = std::function<Point(const std::vector<Point>& freeCells)>;
+
+class Game {
+public:
+	Game(int width, int height, FoodPicker pickFood);
+
+	// Queues a turn; each tick consumes at most one.
+	void turn(Direction direction);
+	void tick();
+
+	int width() const { return width_; }
+	int height() const { return height_; }
+	const std::deque<Point>& snake() const { return snake_; }
+	// Empty only when the snake fills the whole board.
+	std::optional<Point> food() const { return food_; }
+	int score() const { return score_; }
+	Status status() const { return status_; }
+
+private:
+	void placeFood();
+
+	int width_;
+	int height_;
+	FoodPicker pickFood_;
+	std::deque<Point> snake_;
+	Direction direction_ = Direction::Right;
+	std::deque<Direction> turns_;
+	std::optional<Point> food_;
+	int score_ = 0;
+	Status status_ = Status::Playing;
+};

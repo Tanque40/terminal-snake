@@ -1,2 +1,38 @@
 # terminal-snake
-Un pequeño juego de snake para terminal hecho en C++
+A small snake game for the terminal, written in C++
+
+## Play
+
+You need macOS or Linux and a compiler with C++23 support. The terminal must be at least 43x21.
+
+```bash
+make run
+```
+
+| Key | Action |
+|---|---|
+| Arrows | Move the snake |
+| R | Restart |
+| Q or Ctrl-C | Quit |
+
+Eat `*` to grow and score points. You lose if you hit a wall (`#`) or your own body (`o`).
+
+## Tests
+
+```bash
+make test
+```
+
+## With CMake
+
+```bash
+cmake -S . -B build/cmake
+cmake --build build/cmake
+ctest --test-dir build/cmake --output-on-failure
+./build/cmake/TerminalSnake
+```
+
+## Documentation
+
+- [Design](docs/DESIGN.md): how the code is split up and why.
+- [TDD log](docs/TDD-LOG.md): what was tested and in what order.

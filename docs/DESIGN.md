@@ -1,0 +1,38 @@
+# Design
+
+The game logic knows nothing about the terminal, so it is tested without a screen, clock or randomness.
+
+| File (`TerminalSnake/Src`) | Responsibility | Tests |
+|---|---|---|
+| `Game` | Rules: movement, food, collisions, score | Unit |
+| `KeyParser` | Turn bytes into keys | Unit |
+| `Renderer` | Turn the game into text | Unit |
+| `Terminal` | No-echo mode, timed reads, writing | Manual |
+| `Main` | Loop, speed, board size, signals | Manual |
+
+On each iteration, `Main` waits for a key until the next tick at most. Keys are read
+immediately, but the snake only moves every 120 ms.
+
+## Decisions
+
+- **Queue of two turns.** If you press up and left within the same tick, they apply on
+  successive ticks. With a single direction variable, one turn would be lost, or the snake
+  would make a U-turn and hit itself. Holding down an arrow does not fill the queue.
+- **The snake's tail does not count as a collision**, because it leaves its cell on that tick.
+- **Food is chosen by an injected function** (`FoodPicker`) that receives the free cells.
+  The game uses a random one; the tests use fixed positions.
+- **Two arrow formats.** Depending on its mode, the terminal sends `ESC [ A` or `ESC O A`.
+  `KeyParser` accepts both and keeps state in case the bytes arrive separately.
+- **Always restore the terminal.** `Terminal` does it in its destructor. Termination signals
+  only set a variable so that the loop ends normally. Ctrl-Z is disabled because it would
+  suspend the game without restoring the terminal.
+- **No dependencies.** ANSI codes are used instead of ncurses, and `Tests/MiniTest.h`
+  instead of an external framework.
+- **Makefile and CMake.** The Makefile builds the project without installing CMake. It picks
+  up `.cpp` files automatically; in `CMakeLists.txt` they must be added by hand.
+
+## Known limits
+
+- It does not run natively on Windows (it uses `termios` and `poll`).
+- The terminal size is only checked at startup.
+- There is no pause, color, speed levels or high scores.

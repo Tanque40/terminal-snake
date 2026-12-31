@@ -1,10 +1,29 @@
-cmake_minimum_required(VERSION 3.10)
-project(TerminalSnake VERSION 0.1)
-add_executable(TerminalSnake TerminalSnake/Src/Main.cpp)
+cmake_minimum_required(VERSION 3.20)
+project(TerminalSnake VERSION 0.1 LANGUAGES CXX)
 
+# Must come before the targets are created so it applies to them.
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 configure_file(TerminalSnake/Src/TerminalSnake.h.in TerminalSnake.h)
 
-target_include_directories(TerminalSnake PUBLIC "${PROJECT_BINARY_DIR}")
+add_library(SnakeCore STATIC
+	TerminalSnake/Src/Game.cpp
+	TerminalSnake/Src/KeyParser.cpp
+	TerminalSnake/Src/Renderer.cpp
+	TerminalSnake/Src/Terminal.cpp
+)
+target_include_directories(SnakeCore PUBLIC TerminalSnake/Src "${PROJECT_BINARY_DIR}")
+
+add_executable(TerminalSnake TerminalSnake/Src/Main.cpp)
+target_link_libraries(TerminalSnake PRIVATE SnakeCore)
+
+enable_testing()
+add_executable(TerminalSnakeTests
+	TerminalSnake/Tests/TestMain.cpp
+	TerminalSnake/Tests/GameTests.cpp
+	TerminalSnake/Tests/KeyParserTests.cpp
+	TerminalSnake/Tests/RendererTests.cpp
+)
+target_link_libraries(TerminalSnakeTests PRIVATE SnakeCore)
+add_test(NAME TerminalSnakeTests COMMAND TerminalSnakeTests)
