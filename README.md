@@ -3,7 +3,8 @@ A small snake game for the terminal, written in C++
 
 ## Play
 
-You need macOS or Linux and a compiler with C++23 support. The terminal must be at least 43x21.
+You need macOS or Linux and a compiler with C++23 support. The terminal must
+be at least 43x21 and use UTF-8, which is the default on both systems.
 
 ```bash
 make run
@@ -15,7 +16,17 @@ make run
 | R | Restart |
 | Q or Ctrl-C | Quit |
 
-Eat `*` to grow and score points. You lose if you hit a wall (`#`) or your own body (`o`).
+```
+╭───────────────────╮
+│       ◆           │
+│   ●━┓             │
+│     ┃             │
+│     ┗━━━╸         │
+╰───────────────────╯
+```
+
+Eat `◆` to grow and score points. You lose if you hit a wall or your own body; the head
+then turns from `●` into `╳`.
 
 ## Tests
 

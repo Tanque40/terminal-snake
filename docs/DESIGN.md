@@ -23,6 +23,10 @@ immediately, but the snake only moves every 120 ms.
   The game uses a random one; the tests use fixed positions.
 - **Two arrow formats.** Depending on its mode, the terminal sends `ESC [ A` or `ESC O A`.
   `KeyParser` accepts both and keeps state in case the bytes arrive separately.
+- **The body is drawn as one line.** `Renderer` picks each glyph (`━ ┃ ┏ ┓ ┗ ┛`, or a half
+  line for the tail) from the sides on which a segment touches its neighbors. Cells are two
+  columns wide, so the second column holds `━` when the body continues to the right.
+- **Only single-width glyphs, no emoji**, because terminals disagree on how wide emoji are.
 - **Always restore the terminal.** `Terminal` does it in its destructor. Termination signals
   only set a variable so that the loop ends normally. Ctrl-Z is disabled because it would
   suspend the game without restoring the terminal.
@@ -34,5 +38,7 @@ immediately, but the snake only moves every 120 ms.
 ## Known limits
 
 - It does not run natively on Windows (it uses `termios` and `poll`).
+- It needs a UTF-8 terminal; there is no ASCII fallback.
+- Terminals set to draw ambiguous-width characters as double width will misalign the board.
 - The terminal size is only checked at startup.
 - There is no pause, color, speed levels or high scores.
